@@ -128,7 +128,10 @@ export async function prepareExecution(
 
   const profilePlatformVersion = sketch.default_profile?.platforms
     ?.find((p) => p.id === fqbn.split(":").slice(0, 2).join(":"))?.version;
-  if (!(await platforms.ensurePlatformInstalled(fqbn, profilePlatformVersion))) {
+  if (
+    !profileName &&
+    !(await platforms.ensurePlatformInstalled(fqbn, undefined))
+  ) {
     return undefined;
   }
 
